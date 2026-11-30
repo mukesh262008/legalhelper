@@ -2,27 +2,32 @@ import { AlertCircle, ShieldCheck, Type, Volume2, VolumeX } from 'lucide-react'
 import { useCallback } from 'react'
 import { useSpeech } from '../hooks/useSpeech'
 import { copy } from '../i18n/copy'
-import type { CaseDraft, Language } from '../types/case'
+import type { CaseDraft, Language, StructuredCaseDraft } from '../types/case'
+import { CaseDraftPanel } from './CaseDraftPanel'
 import { LanguageSelect } from './LanguageSelect'
 import { MicButton } from './MicButton'
 import { TranscriptPanel } from './TranscriptPanel'
 
 type LandingScreenProps = {
   caseDraft: CaseDraft
+  analysis: StructuredCaseDraft | null
   typing: boolean
   onLanguage: (language: Language) => void
   onTranscript: (transcript: string | ((current: string) => string)) => void
   onTyping: (typing: boolean) => void
+  onSubmit: () => void
 }
 
 const appName = import.meta.env.VITE_APP_NAME || 'Legal Helper'
 
 export function LandingScreen({
   caseDraft,
+  analysis,
   typing,
   onLanguage,
   onTranscript,
   onTyping,
+  onSubmit,
 }: LandingScreenProps) {
   const messages = copy[caseDraft.language]
 
@@ -129,11 +134,34 @@ export function LandingScreen({
             {speech.speaking ? messages.stopReading : messages.readAloud}
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            speech.stopListening()
+            onSubmit()
+          }}
+          disabled={!caseDraft.transcript.trim()}
+          className="mt-4 w-full rounded-2xl bg-[#1f3a34] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#274a42] disabled:cursor-not-allowed disabled:bg-[#b7b1a8]"
+        >
+          {messages.createDraft}
+        </button>
+
+        {analysis && (
+          <div className="mt-6">
+            <CaseDraftPanel analysis={analysis} messages={messages} />
+          </div>
+        )}
       </section>
 
-      <footer className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-[#6b645c]">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1f3a34]" aria-hidden />
-        <p>{messages.sessionNote}</p>
+      <footer className="mt-8 space-y-3 text-xs leading-relaxed text-[#6b645c]">
+        <p className="rounded-xl border border-[#d9d1c5] bg-white/70 px-3 py-2 font-medium text-[#3f3a34]">
+          {messages.disclaimer}
+        </p>
+        <div className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1f3a34]" aria-hidden />
+          <p>{messages.sessionNote}</p>
+        </div>
       </footer>
     </main>
   )

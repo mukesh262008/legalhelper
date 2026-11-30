@@ -30,6 +30,31 @@ export type Copy = {
   couldNotStart: string
   insecure: string
   generic: string
+  createDraft: string
+  analysisTitle: string
+  detectedCategory: string
+  extractedFacts: string
+  unknownFacts: string
+  originalTranscript: string
+  notFound: string
+  disclaimer: string
+  categoryLand: string
+  categoryInheritance: string
+  categoryUnsupported: string
+  categoryUnknown: string
+  statusReported: string
+  statusConfirmed: string
+  statusUnknown: string
+  statusConflicting: string
+  previousOwner: string
+  relationshipToPreviousOwner: string
+  otherPeople: string
+  propertyLocation: string
+  landExtent: string
+  recordedOwner: string
+  relevantDatesAndEvents: string
+  availableDocuments: string
+  actionsAlreadyTaken: string
 }
 
 export const copy: Record<Language, Copy> = {
@@ -64,6 +89,31 @@ export const copy: Record<Language, Copy> = {
     couldNotStart: 'Could not start listening.',
     insecure: 'The microphone needs a secure page (https or localhost).',
     generic: 'Something went wrong with speech. You can type what happened.',
+    createDraft: 'Create case draft',
+    analysisTitle: 'Case draft',
+    detectedCategory: 'Detected category',
+    extractedFacts: 'Extracted facts',
+    unknownFacts: 'Unknown or missing facts',
+    originalTranscript: 'Original transcript',
+    notFound: 'Not identified in the transcript',
+    disclaimer: 'This is an information-gathering tool, not legal advice.',
+    categoryLand: 'Land dispute',
+    categoryInheritance: 'Inheritance dispute',
+    categoryUnsupported: 'Unsupported category',
+    categoryUnknown: 'Unknown',
+    statusReported: 'Reported',
+    statusConfirmed: 'Confirmed',
+    statusUnknown: 'Unknown',
+    statusConflicting: 'Conflicting',
+    previousOwner: 'Previous property owner',
+    relationshipToPreviousOwner: "User's relationship to previous owner",
+    otherPeople: 'Other people and their relationships',
+    propertyLocation: 'Property location',
+    landExtent: 'Land extent',
+    recordedOwner: 'Recorded owner in land records',
+    relevantDatesAndEvents: 'Relevant dates and events',
+    availableDocuments: 'Available documents',
+    actionsAlreadyTaken: 'Actions already taken',
   },
   ta: {
     appName: 'Legal Helper',
@@ -96,5 +146,30 @@ export const copy: Record<Language, Copy> = {
     couldNotStart: 'கேட்பதைத் தொடங்க முடியவில்லை.',
     insecure: 'மைக்ரோஃபோனுக்கு பாதுகாப்பான பக்கம் தேவை (https அல்லது localhost).',
     generic: 'குரலில் சிக்கல் ஏற்பட்டது. என்ன நடந்தது என்று தட்டச்சு செய்யலாம்.',
+    createDraft: 'வழக்கு வரைவை உருவாக்கு',
+    analysisTitle: 'வழக்கு வரைவு',
+    detectedCategory: 'கண்டறியப்பட்ட வகை',
+    extractedFacts: 'எடுக்கப்பட்ட தகவல்கள்',
+    unknownFacts: 'தெரியாத அல்லது விடுபட்ட தகவல்கள்',
+    originalTranscript: 'அசல் உரை',
+    notFound: 'உரையில் கண்டறியப்படவில்லை',
+    disclaimer: 'This is an information-gathering tool, not legal advice.',
+    categoryLand: 'நிலத் தகராறு',
+    categoryInheritance: 'மரபுரிமைத் தகராறு',
+    categoryUnsupported: 'ஆதரிக்கப்படாத வகை',
+    categoryUnknown: 'தெரியவில்லை',
+    statusReported: 'தெரிவிக்கப்பட்டது',
+    statusConfirmed: 'உறுதிப்படுத்தப்பட்டது',
+    statusUnknown: 'தெரியவில்லை',
+    statusConflicting: 'முரண்படுகிறது',
+    previousOwner: 'முந்தைய சொத்து உரிமையாளர்',
+    relationshipToPreviousOwner: 'முந்தைய உரிமையாளருடன் பயனரின் உறவு',
+    otherPeople: 'பிற நபர்கள் மற்றும் அவர்களது உறவுகள்',
+    propertyLocation: 'சொத்து அமைந்துள்ள இடம்',
+    landExtent: 'நில அளவு',
+    recordedOwner: 'நிலப் பதிவில் உள்ள உரிமையாளர்',
+    relevantDatesAndEvents: 'தொடர்புடைய தேதிகள் மற்றும் நிகழ்வுகள்',
+    availableDocuments: 'கிடைக்கும் ஆவணங்கள்',
+    actionsAlreadyTaken: 'ஏற்கனவே எடுத்த நடவடிக்கைகள்',
   },
 }
