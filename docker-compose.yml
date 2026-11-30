@@ -1,0 +1,8 @@
+services:
+  legal-helper:
+    build:
+      context: .
+      args:
+        VITE_APP_NAME: Legal Helper
+    ports:
+      - "3000:3000"
